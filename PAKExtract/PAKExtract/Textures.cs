@@ -1,6 +1,4 @@
-﻿using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
-using System;
+﻿using System;
 using System.IO;
 
 namespace PAKExtract
@@ -25,10 +23,10 @@ namespace PAKExtract
 					continue;
 				}
 
-				var bitmap = new Image<Rgba32>(256, data.Length / 256);
+				var bitmap = new uint[256 * (data.Length / 256)];
 				for (int i = 0; i < data.Length; i++)
 				{
-					bitmap[i % 256, i / 256] = new Rgba32(pal[data[i]]);
+					bitmap[i] = pal[data[i]];
 				}
 
 				var destPath = Path.Combine("BACKGROUND", Path.GetFileName(Path.GetDirectoryName(filePath)), $"{Path.GetFileNameWithoutExtension(filePath)}.png");

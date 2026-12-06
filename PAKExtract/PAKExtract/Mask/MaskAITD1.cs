@@ -1,6 +1,4 @@
 using Shared;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,7 +36,7 @@ namespace PAKExtract
 			}
 		}
 
-		public static bool RenderMask(bool[] mask, Image<Rgba32> dest)
+		public static bool RenderMask(bool[] mask, uint[] dest)
 		{
 			bool any = false;
 			for (int y = 0; y < 200; y++)
@@ -47,7 +45,7 @@ namespace PAKExtract
 				{
 					if (!mask[x + y * 320])
 					{
-						dest[x, y] = new Rgba32();
+						dest[x + y * 320] = 0;
 					}
 					else
 					{

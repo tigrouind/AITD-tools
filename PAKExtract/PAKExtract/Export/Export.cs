@@ -1,6 +1,4 @@
 using Shared;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -143,7 +141,7 @@ namespace PAKExtract
 				string backgroundFile = Path.Combine("BACKGROUND", $"CAMERA{cameraFolderId:D2}", $"{cameraId:D8}.png");
 				if (File.Exists(backgroundFile))
 				{
-					var image = Image.Load(backgroundFile) as Image<Rgba32>;
+					var image = Background.LoadBitmap(backgroundFile);
 					if (image != null && MaskAITD1.RenderMask(mask, image))
 					{
 						Program.WriteFile(Path.Combine("BACKGROUND", destPath), Background.SaveBitmap(image));
