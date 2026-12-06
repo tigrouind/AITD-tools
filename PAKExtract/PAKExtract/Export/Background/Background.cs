@@ -1,13 +1,12 @@
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Png;
-using SixLabors.ImageSharp.PixelFormats;
+using SkiaSharp;
 using System.IO;
+using System.Linq;
 
 namespace PAKExtract
 {
 	public class Background
 	{
-		public static readonly Image<Rgba32> Bitmap = new(320, 200);
+		public static readonly uint[] Bitmap = new uint[320 * 200];
 
 		public static bool IsBackground(long size)
 		{
@@ -32,7 +31,7 @@ namespace PAKExtract
 						var pal = Palette.LoadITDPalette();
 						for (int i = 0; i < 64000; i++)
 						{
-							Bitmap[i % 320, i / 320] = new Rgba32(pal[data[i]]);
+							Bitmap[i] = pal[data[i]];
 						}
 						break;
 					}
@@ -42,7 +41,7 @@ namespace PAKExtract
 						var pal = Palette.LoadPalette(data, 64000);
 						for (int i = 0; i < 64000; i++)
 						{
-							Bitmap[i % 320, i / 320] = new Rgba32(pal[data[i]]);
+							Bitmap[i] = pal[data[i]];
 						}
 						break;
 					}
@@ -52,7 +51,7 @@ namespace PAKExtract
 						var pal = Palette.LoadPalette(data, 2);
 						for (int i = 0; i < 64000; i++)
 						{
-							Bitmap[i % 320, i / 320] = new Rgba32(pal[data[i + 770]]);
+							Bitmap[i] = pal[data[i + 770]];
 						}
 						break;
 					}
@@ -64,11 +63,29 @@ namespace PAKExtract
 			return SaveBitmap(Bitmap);
 		}
 
-		public static byte[] SaveBitmap(Image<Rgba32> bitmap)
+		public static uint[] LoadBitmap(string filePath)
 		{
-			using var stream = new MemoryStream();
-			bitmap.Save(stream, new PngEncoder()); // Save as PNG
-			return stream.ToArray();
+			using var bitmap = SKBitmap.Decode(filePath);
+
+			return [.. bitmap.Pixels.Select(x => (uint)x)];
+		}
+
+		public static byte[] SaveBitmap(uint[] pixels)
+		{
+			using var bitmap = new SKBitmap(
+				320,
+				200,
+				SKColorType.Rgba8888,
+				SKAlphaType.Unpremul);
+
+			bitmap.Pixels = [.. pixels.Select(x => new SKColor(x))];
+
+			using var image = SKImage.FromBitmap(bitmap);
+			using var encoded = image.Encode(SKEncodedImageFormat.Png, 100);
+			using var memoryStream = new MemoryStream();
+
+			encoded.SaveTo(memoryStream);
+			return memoryStream.ToArray();
 		}
 	}
 }

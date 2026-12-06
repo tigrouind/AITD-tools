@@ -72,7 +72,7 @@ namespace PAKExtract
 
 				unchecked
 				{
-					pal[i] = (uint)((255 << 24) | (b << 16) | (g << 8) | r);
+					pal[i] = (uint)((255 << 24) | (r << 16) | (g << 8) | b);
 				}
 			}
 		}
