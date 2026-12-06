@@ -37,9 +37,17 @@
     <PackageReference Include="SDL3-CS" Version="3.2.20" />
     <PackageReference Include="System.CommandLine" Version="2.0.0-beta6.25358.103" />
   </ItemGroup>
-  <ItemGroup>
-    <None Update="SDL3.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+<ItemGroup Condition="'$(PlatformTarget)' == 'x64'">
+    <None Include="Libraries\x64\SDL3.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <Link>SDL3.dll</Link>
     </None>
-  </ItemGroup>
+</ItemGroup>
+
+<ItemGroup Condition="'$(PlatformTarget)' == 'x86'">
+    <None Include="Libraries\x86\SDL3.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <Link>SDL3.dll</Link>
+    </None>
+</ItemGroup>
 </Project>

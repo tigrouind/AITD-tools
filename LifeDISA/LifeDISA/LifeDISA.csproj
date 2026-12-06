@@ -20,12 +20,18 @@
     <ProjectReference Include="..\..\Shared\Shared.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\..\UnPAK\bin\release\UnPAK.dll">
-      <Link>UnPAK.dll</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <PackageReference Include="System.CommandLine" Version="2.0.0-beta6.25358.103" />
   </ItemGroup>
+  <ItemGroup Condition="'$(PlatformTarget)' == 'x64'">
+	<None Include="..\..\Unpak\x64\UnPAK.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <Link>UnPAK.dll</Link>
+    </None>
+</ItemGroup>
+<ItemGroup Condition="'$(PlatformTarget)' == 'x86'">
+	<None Include="..\..\Unpak\x86\UnPAK.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <Link>UnPAK.dll</Link>
+    </None>
+</ItemGroup>
 </Project>
