@@ -33,10 +33,16 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Shared\Shared.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <None Include="..\..\UnPAK\bin\release\UnPAK.dll">
-      <Link>UnPAK.dll</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+<ItemGroup Condition="'$(PlatformTarget)' == 'x64'">
+	<None Include="..\..\Unpak\x64\UnPAK.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <Link>UnPAK.dll</Link>
     </None>
-  </ItemGroup>
+</ItemGroup>
+<ItemGroup Condition="'$(PlatformTarget)' == 'x86'">
+	<None Include="..\..\Unpak\x86\UnPAK.dll">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <Link>UnPAK.dll</Link>
+    </None>
+</ItemGroup>
 </Project>

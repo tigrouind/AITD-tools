@@ -21,10 +21,15 @@ if %ERRORLEVEL% NEQ 0 pause
 dotnet build -c Release ".\MoviePlayer\MoviePlayer.slnx"
 if %ERRORLEVEL% NEQ 0 pause
 
-if exist C:\MinGW\bin\gcc.exe (
-	C:\MinGW\bin\gcc.exe -shared -O2 -s "UnPAK\unpak.c" -o "UnPAK\bin\Release\UnPAK.dll"
-	if %ERRORLEVEL% NEQ 0 pause
-) 
+rem C:\MinGW\bin\gcc.exe -m32 -shared -O2 -s "UnPAK\unpak.c" -o "UnPAK\x86\UnPAK.dll"
+rem C:\MinGW\bin\gcc.exe -m64 -shared -O2 -s "UnPAK\unpak.c" -o "UnPAK\x64\UnPAK.dll"
+
+copy /y ".\UnPAK\bin\Release\x32\UnPAK.dll" ".\LifeDISA\LifeDISA\bin\Release\net9.0-windows"
+if %ERRORLEVEL% NEQ 0 pause
+copy /y ".\UnPAK\bin\Release\x32\UnPAK.dll" ".\TrackDISA\TrackDISA\bin\Release\net9.0-windows"
+if %ERRORLEVEL% NEQ 0 pause
+copy /y ".\UnPAK\bin\Release\x32\UnPAK.dll" ".\PAKExtract\PAKExtract\bin\Release\net9.0-windows"
+if %ERRORLEVEL% NEQ 0 pause
 
 "%PROGRAMFILES%\7-Zip\7z" a -tzip "LifeDISA.zip" ^
  ".\LifeDISA\LifeDISA\bin\Release\net9.0-windows\*" ^
