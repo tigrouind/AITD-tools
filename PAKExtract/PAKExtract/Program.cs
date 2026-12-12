@@ -28,7 +28,7 @@ namespace PAKExtract
 			});
 
 			mask.SetAction(result =>
-				{
+			{
 				var version = result.GetValue(maskVersion);
 				Export.ExportMasks(version);
 			});
@@ -135,7 +135,7 @@ namespace PAKExtract
 				{
 					yield return arg;
 				}
-				else if (Directory.Exists(arg) && Directory.EnumerateFiles(arg, "*.PAK", SearchOption.TopDirectoryOnly).Any()) //directories
+				else if (Directory.Exists(arg)) //directories
 				{
 					foreach (var filePath in Directory.EnumerateFiles(arg, "*.PAK", SearchOption.TopDirectoryOnly))
 					{
