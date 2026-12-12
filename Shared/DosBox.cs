@@ -84,7 +84,7 @@ namespace Shared
 			return false;
 		}
 
-		public static bool TrySearchEntryPoint(ProcessMemory process, byte[] memory, out int entryPoint, out GameVersion gameVersion, int length = 640 * 1024)
+		public static bool TrySearchEntryPoint(ProcessMemory process, byte[] memory, out int entryPoint, out GameVersion? gameVersion, int length = 640 * 1024)
 		{
 			entryPoint = default;
 			gameVersion = default;

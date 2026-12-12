@@ -3,6 +3,7 @@ using System;
 using System.CommandLine;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Threading;
 
 namespace VarsViewer
@@ -59,9 +60,14 @@ namespace VarsViewer
 					Process = DosBox.SearchDosBox();
 					if (Process != null)
 					{
-						if (!DosBox.TrySearchEntryPoint(Process, Memory, out EntryPoint, out GameVersion))
+						if (!DosBox.TrySearchEntryPoint(Process, Memory, out EntryPoint, out var gameVersion) || !gameVersion.HasValue
+							|| !(new GameVersion[] { GameVersion.AITD1, GameVersion.AITD1_DEMO, GameVersion.AITD1_FLOPPY }).Contains(gameVersion.Value))
 						{
 							CloseReader();
+						}
+						else
+						{
+							GameVersion = gameVersion.Value;
 						}
 					}
 					dosboxTimer.Restart();
