@@ -16,18 +16,21 @@ namespace PAKExtract
 			var files = new Argument<string[]>("files") { Arity = ArgumentArity.ZeroOrMore };
 
 			//background
-			var maskVersion = new Option<GameVersion?>("-version");
-			var background = new Command("background") { maskVersion };
+			var background = new Command("background");
+
+			var maskVersion = new Option<GameVersion>("-version") { Required = true };
+			var mask = new Command("mask") { maskVersion };
 
 			background.SetAction(result =>
 			{
 				Unpack([], false);
 				Export.ExportBackground();
-				var version = result.GetValue(maskVersion);
-				if (version.HasValue)
+			});
+
+			mask.SetAction(result =>
 				{
-					Export.ExportMasks(version.Value);
-				}
+				var version = result.GetValue(maskVersion);
+				Export.ExportMasks(version);
 			});
 
 			//svg
@@ -68,7 +71,7 @@ namespace PAKExtract
 			info.SetAction(result => Unpack(result.GetValue(files), true));
 
 			//root
-			var rootCommand = new RootCommand() { info, svg, archive, background, files };
+			var rootCommand = new RootCommand() { info, svg, archive, background, files, mask };
 			rootCommand.SetAction(result => Unpack(result.GetValue(files), false));
 
 			var parseResult = rootCommand.Parse(args);

@@ -17,7 +17,8 @@ You can also drop files (or folders) to be extracted into PAKExtract executable.
 ```
 PAKExtract [<files|folders>]
            [info [<files|folders>]]
-           [background [-version {AITD1|AITD1_FLOPPY|AITD1_DEMO|AITD2|AITD2_DEMO|AITD3|JACK|TIMEGATE|TIMEGATE_DEMO}]]
+           [background]
+		   [mask [-version {AITD1|AITD1_FLOPPY|AITD1_DEMO|AITD2|AITD2_DEMO|AITD3|JACK|TIMEGATE|TIMEGATE_DEMO}]]
            [svg [-rotate {0|90|180|270}] [-zoom] [-room <rooms>] [-trigger] [-camera]]
            [archive [-timegate] [<folders>]]		   
 ```
@@ -45,7 +46,7 @@ Files will be exported to `BACKGROUND` folder.
 ### Rendering backgrounds masks as PNG files
 Copy the necessary PAK files (`ETAGExx.PAK` for AITD, `MASKxx.PAK`, `NASKxx.PAK` for JACK/AITD2/AITD3, `MKxxxxxx.PAK`, `NKxxxxxx.PAK` for TIMEGATE) into GAMEDATA folder, then run PAKExtract again : 
 ```
-PAKExtract background -version AITD1
+PAKExtract mask -version AITD1
 ```
 Files will be exported to `BACKGROUND` folder.
 
